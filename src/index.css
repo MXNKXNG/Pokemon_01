@@ -1,9 +1,70 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "pokemon";
+  src:
+    local("pokemon solid"),
+    url("/fonts/Pokemon-Solid.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Galmuri";
+  src:
+    local("Galmuri14"),
+    url("/fonts/Galmuri14.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Galmuri", Arial, sans-serif;
+}
+
 @layer base {
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    @apply font-sans;
+  }
+
+  :root {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-pokemon {
+    font-family: "pokemon";
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
     }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.25s ease-out both;
+  }
+  .border-pokemon-box {
+    border-width: 3px;
+    border-color: #f8f8f8;
+    border-bottom-color: #c3c3c3;
+    border-right-color: #c3c3c3;
+  }
+  .text-shadow-pokemon {
+    text-shadow: 1px 1px 0 rgb(195, 195, 195);
+  }
 }
